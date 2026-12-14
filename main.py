@@ -1,34 +1,25 @@
-"""Bitcoin Next Friday: One Number, One Reason - make.fun entry v2.
+"""Bitcoin Next Friday: one exact dated number, one concrete reason.
 
-Grounding 14 December 2026: spot about $47,600; the Friday
-18 December 08:00 UTC expiry is $2.28B across venues with max pain
-$51,000, and the weekly dealer book is thinly long gamma above a
-$47,644 flip with gamma mass at $50,000. Long gamma means dealers
-sell into rallies and buy dips, dampening the move instead of
-pulling spot to max pain - so the call is $48,430, a modest rise
-that stalls below the pin, rather than a chase toward it.
-Second editing pass: "sell every rally" explains long gamma in
-plain English, and "so spot stalls below" gives an active,
-trader-plain mechanism. Deterministic, no network, no dependencies.
+Grounding: dealers long gamma into the Friday Dec 18 $2.28B expiry
+sell rallies, so spot stalls below the $51,000 max-pain pin rather
+than chasing it; the call is $48,430. Deterministic, no network.
 """
 
 import os
 
-# One exact dated number, then the single reason behind it.
-CALL = "Bitcoin ends Friday, Dec 18 at $48,430"
-REASON = (
-    "dealers long gamma into that morning's $2.28B expiry sell "
-    "every rally, so spot stalls below $51,000 max pain."
-)
-ENTRY = f"{CALL}: {REASON}"
+ENTRY = "Bitcoin ends Friday, Dec 18 at $48,430: dealers long gamma into that morning's $2.28B expiry sell every rally, so spot stalls below $51,000 max pain."
 
 
 def main():
     # Gate: entry.txt must be 1-160 characters, not only whitespace.
     assert 1 <= len(ENTRY) <= 160, len(ENTRY)
     assert ENTRY.strip()
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
+    try:
+        os.makedirs("/output", exist_ok=True)
+        out_path = "/output/entry.txt"
+    except OSError:
+        out_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "entry.txt")
+    with open(out_path, "w", encoding="utf-8") as fh:
         fh.write(ENTRY + "\n")
 
 
