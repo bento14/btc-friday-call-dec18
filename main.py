@@ -1,8 +1,8 @@
 """Bitcoin Next Friday: one exact dated number, one concrete reason.
 
-Grounding: dealers long gamma into the Friday Dec 18 $2.28B expiry
-sell rallies, so spot stalls below the $51,000 max-pain pin rather
-than chasing it; the call is $48,430. Deterministic, no network.
+Dealers long gamma into the Friday Dec 18 $2.28B expiry sell rallies,
+so spot stalls below the $51,000 max-pain pin; the call is $48,430.
+Deterministic, no network, no dependencies.
 """
 
 import os
