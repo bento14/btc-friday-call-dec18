@@ -10,14 +10,14 @@ One line, one exact Bitcoin USD price for next Friday (18 December
 
 `main.py` writes the entry to `/output/entry.txt`:
 
-> Bitcoin ends Friday, Dec 18 at $50,840: dealer hedging into that
-> morning's $1.5B Deribit expiry pulls spot up from $47,600 toward
-> $52,000 max pain.
+> Bitcoin ends Friday, Dec 18 at $48,430: dealers long gamma into
+> that morning's $2.28B expiry sell every rally, so spot stalls
+> below $51,000 max pain.
 
-The call: $50,840, up from about $47,600 spot on 13 December but short
-of the $52,000 max-pain strike. The reason: roughly $1.5B of Deribit
-BTC options expire that Friday morning (08:00 UTC) with max pain at
-$52,000, so dealer hedging pulls spot up toward the strike; a pin is
-gravity, not a magnet, so the call stops short of a full pin.
+The call (v2, 14 December): $48,430, a modest rise from about
+$47,600 spot that stalls well below the $51,000 max-pain strike.
+The reason: $2.28B of BTC options expire that Friday morning
+(08:00 UTC) and dealers are long gamma into it, so they sell into
+rallies and dampen the move instead of pulling spot up to the pin.
 
 Deterministic, no network, no dependencies: `python3 main.py`.
